@@ -11,7 +11,12 @@
  * Deck the Python backend makes the identical call.
  */
 
+import { DEMO_USERNAME, demoImage, demoResponse } from "../demo/demoData";
+
 const STORAGE_KEY = "ra-dev-credentials";
+
+/** `yarn build:demo`: sample data instead of an account and the network. */
+const IS_DEMO = import.meta.env.MODE === "demo";
 
 interface DevCredentials {
   username: string;
@@ -19,7 +24,11 @@ interface DevCredentials {
   notifyUnlocks: boolean;
 }
 
-const EMPTY_CREDENTIALS: DevCredentials = { username: "", apiKey: "", notifyUnlocks: false };
+const EMPTY_CREDENTIALS: DevCredentials = {
+  username: IS_DEMO ? DEMO_USERNAME : "",
+  apiKey: IS_DEMO ? "demo" : "",
+  notifyUnlocks: false,
+};
 
 type ErrorKind = "config" | "auth" | "notFound" | "rateLimit" | "network" | "parse" | "unexpected";
 
@@ -74,6 +83,8 @@ async function raGet(
   params: Record<string, string | number>,
   apiKey: string,
 ): Promise<unknown> {
+  if (IS_DEMO) return demoResponse(endpoint, params);
+
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) query.set(key, String(value));
   query.set("y", apiKey);
@@ -318,7 +329,7 @@ export const call = <Args extends unknown[] = [], Return = void>(
 ): Promise<Return> => handle(route, args) as Promise<Return>;
 
 /** No CSP to work around in a browser, so this is the identity function. */
-export const getExternalResourceURL = (url: string): string => url;
+export const getExternalResourceURL = (url: string): string => (IS_DEMO ? demoImage(url) : url);
 
 export const useQuickAccessVisible = (): boolean => true;
 

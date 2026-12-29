@@ -33,3 +33,4 @@ Thumbs.db
 !.yarn/releases
 !.yarn/patches
 .pnp.*
+demo-dist/
