@@ -4,6 +4,8 @@ See your RetroAchievements profile and what you have left to unlock, without lea
 [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader) plugin with a React and TypeScript
 panel and a small Python backend.
 
+**[Try the live demo](https://mariowork.github.io/retroachievements-decky/)** (sample data, in your browser)
+
 | Dashboard                                                                                                             | Your games                                                                                                          | One game                                                                                                                 |
 | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | <img src="docs/screenshots/dashboard.png" alt="Profile, points, rank, recent unlocks and recent games" width="260" /> | <img src="docs/screenshots/library.png" alt="The game list with its title, console and sort filters" width="260" /> | <img src="docs/screenshots/game.png" alt="A game's progress bar and its unlocked and locked achievements" width="260" /> |

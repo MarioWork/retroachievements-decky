@@ -10,6 +10,9 @@ const mock = (file: string): string =>
 // knows this file exists -- there are no `if (dev)` branches in shipping code.
 export default defineConfig({
   root: "src/dev",
+  // `yarn build:demo` publishes the harness, with sample data, to GitHub Pages.
+  base: process.env.VITE_PROJECT_PATH ?? "/",
+  build: { outDir: "../../demo-dist", emptyOutDir: true },
   plugins: [react()],
   resolve: {
     alias: {

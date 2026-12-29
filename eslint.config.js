@@ -4,7 +4,7 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   // .yarn holds the vendored Yarn 4 release binary -- not our source.
-  { ignores: ["dist/**", "node_modules/**", ".yarn/**", "src/dev/**/*.d.ts"] },
+  { ignores: ["dist/**", "demo-dist/**", "node_modules/**", ".yarn/**", "src/dev/**/*.d.ts"] },
 
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
