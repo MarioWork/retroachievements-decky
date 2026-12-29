@@ -23,7 +23,12 @@ check what you have left to unlock without leaving Game Mode.
 
 ## Screenshots
 
-_To add: dashboard and game view._
+| Dashboard                                                                                                                                    | Game view                                                                                                                        |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="docs/screenshots/dashboard.png" alt="Dashboard: profile, points and rank, recent unlocks and recently played games" width="300" /> | <img src="docs/screenshots/game.png" alt="Game view: progress bar, sorting, and unlocked and locked achievements" width="300" /> |
+
+Taken in the browser dev harness (`yarn dev`) with a made-up profile and games. On the Deck, Steam draws the buttons and
+menus, so they look slightly different.
 
 ## Requirements
 
